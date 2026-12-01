@@ -104,6 +104,112 @@ Muestra lo siguiente:
 [findmnt](../evidencias/Sesion04_05/capturas-o-salidas/findmnt.txt)
 [lvs](../evidencias/Sesion04_05/capturas-o-salidas/lvs.txt)
 
+### Ampliación: añade un segundo disco virtual
+
+El objetivo es disponer de un segundo disco dedicado a las copias de seguridad de las máquinas virtuales.
+
+#### 1A. Comprobación de los discos actuales
+
+Antes de añadir el segundo disco, comprobamos los dispositivos de almacenamiento del nodo mediante el siguiente comando:
+
+```bash
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+```
+
+![Discos antes de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img1.png)
+
+#### 2A. Creación del segundo disco en VirtualBox
+
+Apagamos la máquina Proxmox y desde Configuración > Almacenamiento añadimos un nuevo disco al controlador SATA.
+
+Características del nuevo disco:
+
+| Parámetro | Valor |
+|---|---|
+| Nombre | pve-datos.vdi |
+| Formato | VDI |
+| Tipo | Dinámico |
+| Capacidad | 25 GiB |
+| Uso | Copias de seguridad |
+
+![Segundo disco VirtualBox](../evidencias/Sesión06/capturas-o-salidas/06img2.png)
+
+#### 3A. Identificación del nuevo disco
+
+Volvemos a arrancar Proxmox y ejecutamos de nuevo el comando:
+
+```bash
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+```
+
+Comparamos el resultado anterior con el actual para identificar el nuevo disco y diferenciarlo del disco donde está instalado Proxmox.
+
+![Discos después de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img3.png)
+
+#### 4A. Creación del almacenamiento
+
+> Nodo > Disks
+
+Comprobamos que el nuevo disco no está siendo utilizado.
+
+![Discos Proxmox](../evidencias/Sesión06/capturas-o-salidas/06img4.png)
+
+> Nodo > Disks > Directory > Create: Directory
+
+Seleccionamos únicamente el nuevo disco y lo configuramos de la siguiente manera:
+
+| Parámetro | Valor |
+|---|---|
+| Disk | [Dispositivo identificado] |
+| Filesystem | ext4 |
+| Name | copias-disco |
+| Add Storage | Yes |
+
+![Creación del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img5.png)
+
+#### 5A. Configuración del almacenamiento
+
+> Datacenter > Storage > copias-disco > Edit
+
+Configuramos el almacenamiento para que únicamente se utilice para las copias de seguridad.
+
+| Parámetro | Valor |
+|---|---|
+| ID | copias-disco |
+| Directory | /mnt/pve/copias-disco |
+| Content | VZDump backup file |
+| Nodes | pve-amg |
+| Shared | No |
+| Enabled | Yes |
+
+![Configuración del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img6.png)
+
+#### 6A. Comprobación del montaje
+
+Desde la consola del nodo ejecutamos los siguientes comandos:
+
+```bash
+lsblk -f
+findmnt --mountpoint /mnt/pve/copias-disco
+df -h /mnt/pve/copias-disco
+pvesm status
+```
+[lsblk -f](../evidencias/Sesión06/capturas-o-salidas/lsblk-f.txt)<br>
+[findmnt](../evidencias/Sesión06/capturas-o-salidas/findmnt.txt)<br>
+[df -h](../evidencias/Sesión06/capturas-o-salidas/df-h.txt)<br>
+[pvesm](../evidencias/Sesión06/capturas-o-salidas/pvesm.txt)<br>
+
+Con estos comandos comprobamos el sistema de archivos, el punto de montaje, el espacio disponible y el estado del nuevo almacenamiento.
+
+#### 7A. Comprobación después de reiniciar
+
+Reiniciamos el nodo y volvemos a ejecutar los comandos anteriores para comprobar que el almacenamiento sigue montado y activo.
+
+![Comprobación después del reinicio](../evidencias/Sesión06/capturas-o-salidas/06img7.png)
+
+> [!IMPORTANT]
+> Aunque disponemos de dos discos virtuales diferentes, ambos se encuentran en el mismo disco físico. Por lo tanto, si este falla, se podrían perder tanto las máquinas virtuales como las copias de seguridad.
+
 ### 2. Relaciona las interfaces con tu diseño
 > En Nodo > System > Network
 ![network](../evidencias/Sesion04_05/capturas-o-salidas/05img4.png)
@@ -164,6 +270,71 @@ Inicialmente solo existía el usuario root@pam, que no
 es una cuenta limitada ya que dispone de todos los
 permisos de administración.
 
+### Acceso de red y recuperación
+
+#### 1. Configuración de las reglas
+
+> Nodo > Firewall > Add
+
+Creamos dos reglas para permitir el acceso al panel
+web y mediante SSH desde el equipo anfitrión.
+
+| Dirección | Acción | Interfaz | Origen | Protocolo | Puerto destino |
+|---|---|---|---|---|---|
+| IN | ACCEPT | vmbr1 | 192.168.56.1/32 | TCP | 8006 |
+| IN | ACCEPT | vmbr1 | 192.168.56.1/32 | TCP | 22 |
+
+![Reglas firewall](../evidencias/Sesión06/capturas-o-salidas/06img8.png)
+
+#### 2. Activación del firewall
+
+> Datacenter > Firewall > Options
+
+Activamos el firewall con las siguientes políticas:
+
+- Input Policy: DROP
+- Output Policy: ACCEPT
+
+![Firewall Datacenter](../evidencias/Sesión06/capturas-o-salidas/06img9.png)
+
+> Nodo > Firewall > Options
+
+Activamos también el firewall del nodo.
+
+![Firewall Nodo](../evidencias/Sesión06/capturas-o-salidas/06img10.png)
+
+#### 3. Comprobaciones
+
+Comprobamos que seguimos teniendo acceso al panel
+web de Proxmox después de activar el firewall.
+
+![Acceso web](../evidencias/Sesión06/capturas-o-salidas/06img11.png)
+
+Comprobamos también el acceso mediante SSH.
+
+![Acceso SSH](../evidencias/Sesión06/capturas-o-salidas/06img12.png)
+
+#### 4. Medidas de aislamiento y recuperación
+
+Se ha dejado el firewall activado tanto en el Datacenter
+como en el nodo, con reglas que permiten el acceso
+administrativo desde el equipo anfitrión.
+
+Además, disponemos de dos redes:
+
+- **Host-only (vmbr1):** comunicación interna y
+  administración del laboratorio.
+- **NAT (vmbr0):** salida a Internet sin exponer
+  directamente el laboratorio a la red exterior.
+
+En caso de perder el acceso al panel web, podemos
+acceder desde la consola de VirtualBox y desactivar
+el firewall mediante el siguiente comando:
+
+```bash
+pvesh set /cluster/firewall/options --enable 0
+```
+
 ### 4. Ajusta el reparto de recursos
 > [!IMPORTANT]
 > Los datos de hardware cambian respecto al del inventario ya que esos datos se tomaron sobre ordenadores que al final no se usaron
@@ -194,6 +365,9 @@ findmnt /
 lvs -o lv_name,vg_name,lv_size,data_percent,metadata_percent
 ```
 ### Salidas en:
+
+### Sesion 04-05
+
 - [hostnamectl](../evidencias/Sesion04_05/capturas-o-salidas/hostname.txt)
 - [ip -br addr](../evidencias/Sesion04_05/capturas-o-salidas/conf_red.txt)
 - [Ip route](../evidencias/Sesion04_05/capturas-o-salidas/ip_route.txt)
@@ -206,7 +380,16 @@ lvs -o lv_name,vg_name,lv_size,data_percent,metadata_percent
 - [findmnt](../evidencias/Sesion04_05/capturas-o-salidas/findmnt.txt)
 - [lvs](../evidencias/Sesion04_05/capturas-o-salidas/lvs.txt)
 
+### Sesion 06
+
+- [lsblk -f](../evidencias/Sesión06/capturas-o-salidas/lsblk-f.txt)
+- [findmnt](../evidencias/Sesión06/capturas-o-salidas/findmnt.txt)
+- [df -h](../evidencias/Sesión06/capturas-o-salidas/df-h.txt)
+- [pvesm](../evidencias/Sesión06/capturas-o-salidas/pvesm.txt)
+
 ## Evidencias
+
+### Sesion 04-05
 
 - [Versión VirtualBox](../evidencias/Sesion04_05/capturas-o-salidas/04img1.png)
 - [Sistema operativo](../evidencias/Sesion04_05/capturas-o-salidas/04img2.png)
@@ -236,17 +419,36 @@ lvs -o lv_name,vg_name,lv_size,data_percent,metadata_percent
 - [Operación denegada_syslog](../evidencias/Sesion04_05/capturas-o-salidas/05img12.png)
 - [Operación denegada_status](../evidencias/Sesion04_05/capturas-o-salidas/05img13.png)
 
+### Sesion 06
+
+- [Discos antes de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img1.png)
+- [Segundo disco VirtualBox](../evidencias/Sesión06/capturas-o-salidas/06img2.png)
+- [Discos después de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img3.png)
+- [Discos Proxmox](../evidencias/Sesión06/capturas-o-salidas/06img4.png)
+- [Creación del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img5.png)
+- [Configuración del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img6.png)
+- [Comprobación después del reinicio](../evidencias/Sesión06/capturas-o-salidas/06img7.png)
+- [Reglas firewall](../evidencias/Sesión06/capturas-o-salidas/06img8.png)
+- [Firewall Datacenter](../evidencias/Sesión06/capturas-o-salidas/06img9.png)
+- [Firewall Nodo](../evidencias/Sesión06/capturas-o-salidas/06img10.png)
+- [Acceso web](../evidencias/Sesión06/capturas-o-salidas/06img11.png)
+- [Acceso SSH](../evidencias/Sesión06/capturas-o-salidas/06img12.png)
+
 ## Incidencias
 Como windows dió muchos problemas, al final se tomó la decisión de rehacer la máquina Proxmox en el ordenador con Linux de clase. La fase 4 ya se realizó en el nuevo proxmox y las configuraciones de esta nueva máquina fueron exactamente las mismas que las que se hicieron en Vmware en windows en la Fase 3.
 
 ## Conclusion
-Se ha creado la máquina virtual, instalado Proxmox y configurado los adaptadores de red, consiguiendo acceder correctamente al panel desde el equipo anfitrión.
+Se ha creado la máquina virtual en VirtualBox, instalado Proxmox y configurado los adaptadores de red, consiguiendo acceder correctamente al panel desde el equipo anfitrión.
 
-Posteriormente, se ha revisado la configuración del almacenamiento, las interfaces de red y los permisos de los usuarios. Se ha comprobado el funcionamiento de los roles y privilegios mediante la creación de un usuario con acceso limitado, realizando pruebas de operaciones permitidas y denegadas.
+Posteriormente, se ha revisado la configuración del almacenamiento, las interfaces de red y los permisos de los usuarios mediante comandos y desde el panel de Proxmox. Se ha comprobado el funcionamiento de los roles y privilegios mediante la creación de un usuario con acceso limitado, realizando pruebas de operaciones permitidas y denegadas.
 
-Por último, se ha ajustado el reparto de recursos teniendo en cuenta el hardware disponible, dejando un margen suficiente tanto para el nodo Proxmox como para el equipo anfitrión.
+También se ha añadido un segundo disco virtual dedicado exclusivamente a las copias de seguridad, separándolas del almacenamiento donde se encuentra instalado Proxmox y donde se alojarán las máquinas virtuales.
 
-Con esto, se deja el entorno preparado para la posterior creación y configuración de las máquinas virtuales del laboratorio.
+En cuanto a la seguridad, se han preparado las reglas del firewall para permitir el acceso al panel web y mediante SSH desde el equipo anfitrión. Además, se ha previsto el acceso de recuperación mediante la consola de VirtualBox en caso de perder la conexión con el panel web.
+
+Por último, se ha ajustado el reparto de recursos teniendo en cuenta el hardware disponible, dejando un margen tanto para el nodo Proxmox como para el equipo anfitrión y evitando saturar los recursos disponibles.
+
+Con todo esto, se deja el entorno preparado para la posterior creación y configuración de las máquinas virtuales del laboratorio, teniendo en cuenta aspectos como la conectividad, la seguridad, el almacenamiento, las copias de seguridad y el aprovechamiento de los recursos.
 
 ----------------------------------------------------
 

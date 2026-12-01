@@ -130,7 +130,37 @@ pruebas de recuperacion en docs/08-copias-restauracion.md.
 
 ## Sesion 06 ##
 
+[Discos antes de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img1.png)
 
+[Segundo disco VirtualBox](../evidencias/Sesión06/capturas-o-salidas/06img2.png)
+
+[Discos después de la ampliación](../evidencias/Sesión06/capturas-o-salidas/06img3.png)
+
+[Discos Proxmox](../evidencias/Sesión06/capturas-o-salidas/06img4.png)
+
+[Creación del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img5.png)
+
+[Configuración del almacenamiento](../evidencias/Sesión06/capturas-o-salidas/06img6.png)
+
+[Comprobación después del reinicio](../evidencias/Sesión06/capturas-o-salidas/06img7.png)
+
+[Reglas firewall](../evidencias/Sesión06/capturas-o-salidas/06img8.png)
+
+[Firewall Datacenter](../evidencias/Sesión06/capturas-o-salidas/06img9.png)
+
+[Firewall Nodo](../evidencias/Sesión06/capturas-o-salidas/06img10.png)
+
+[Acceso web](../evidencias/Sesión06/capturas-o-salidas/06img11.png)
+
+[Acceso SSH](../evidencias/Sesión06/capturas-o-salidas/06img12.png)
+
+[lsblk -f](../evidencias/Sesión06/capturas-o-salidas/lsblk-f.txt)
+
+[findmnt](../evidencias/Sesión06/capturas-o-salidas/findmnt.txt)
+
+[df -h](../evidencias/Sesión06/capturas-o-salidas/df-h.txt)
+
+[pvesm](../evidencias/Sesión06/capturas-o-salidas/pvesm.txt)
 
 -----------------------------------------------------------------
 

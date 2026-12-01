@@ -1,0 +1,4 @@
+Name                Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+copias-disco         dir     active        25625808            2100        24296660    0.01%
+local                dir     active        26638500         4205464        21054528   15.79%
+local-lvm        lvmthin     active        21045248               0        21045248    0.00%

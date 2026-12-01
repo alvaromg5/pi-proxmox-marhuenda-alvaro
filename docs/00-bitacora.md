@@ -71,7 +71,7 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 
 - Siguiente paso: Revisar la configuración base del nodo Proxmox, comprobar el almacenamiento, las interfaces de red, los usuarios y permisos, y ajustar el reparto de recursos de las futuras máquinas virtuales.
 
-## Sesion 05 - 17/11/2026 - 24/11/2026 - 01/12/2026
+## Sesion 05 - 17/11/2026 - 24/11/2026
 
 - Objetivo: Comprobaciones y revisiones de la configuración base del nodo Proxmox.
 
@@ -87,7 +87,21 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 
 - Siguiente paso: Creación y configuración de las máquinas virtuales srv-aso y cli-linux siguiendo el diseño de red y el reparto de recursos establecido.
 
-## Sesion 06 - 
+## Sesion 06 - 01/12/2026
+
+- Objetivo: Completar la configuración base del nodo Proxmox, ampliar el almacenamiento, configurar el firewall y corregir errores de la documentación de las sesiones anteriores.
+
+- Acciones realizadas: Creación de un segundo disco virtual dedicado a las copias de seguridad, configuración del almacenamiento copias-disco con ext4, preparación de las reglas del firewall y del acceso de recuperación por consola. También se han corregido las referencias a VMware por VirtualBox, las interfaces de red, las direcciones IP y el diagrama de red.
+
+- Decisiones y motivos: Se ha decidido utilizar un segundo disco virtual para separar las copias de seguridad del almacenamiento principal. Se han creado reglas en el firewall para permitir el acceso al panel web y mediante SSH desde el equipo anfitrión, utilizando los puertos 8006 y 22 respectivamente. Se mantiene la red NAT (vmbr0) para la salida a Internet y la red Host-only (vmbr1) para la comunicación interna y la administración del nodo.
+
+- Pruebas y resultados: Se ha comprobado la incorporación del segundo disco mediante el comando lsblk y se ha configurado como almacenamiento para copias de seguridad desde el panel de Proxmox. Se han preparado las comprobaciones del montaje, su persistencia después de reiniciar y el acceso al nodo tras activar el firewall.
+
+- Documentos o evidencias: [Ficha inicial](00-ficha-inicial.md). [02-diagrama-red](./02-diagrama-red.md). [03-instalacion-proxmox](./03-instalacion-proxmox.md). [Evidencias](../evidencias/Sesion04_05/capturas-o-salidas).
+
+- Incidencias y solución o estado pendiente: Se han detectado errores en la documentación de las sesiones anteriores, donde todavía aparecían referencias a VMware y estaban intercambiadas las interfaces de red NAT y Host-only. Se ha corregido la documentación para que coincida con la configuración real de VirtualBox y Proxmox.
+
+- Siguiente paso: Finalizar las comprobaciones pendientes y comenzar la creación y configuración de las máquinas virtuales srv-aso y cli-linux siguiendo el diseño de red y el reparto de recursos establecido.
 
 ---------------------------------------------------------
 
