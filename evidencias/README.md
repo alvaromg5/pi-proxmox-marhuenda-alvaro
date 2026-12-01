@@ -56,25 +56,27 @@ pruebas de recuperacion en docs/08-copias-restauracion.md.
 
 [Versión VirtualBox](./Sesion04/capturas-o-salidas/04img1.png)
 
-[Sistema operativo](./Sesion04/capturas-o-salidas/04img2.jpeg)
+[Sistema operativo](../evidencias/Sesion04_05/capturas-o-salidas/04img2.png)
 
-[Procesadores](./Sesion04/capturas-o-salidas/04img3.jpeg)
+[Procesadores](../evidencias/Sesion04_05/capturas-o-salidas/04img3.png)
 
 [RAM](./Sesion04/capturas-o-salidas/04img4.jpeg)
 
-[Espacio Disco duro](./Sesion04/capturas-o-salidas/04img5.jpeg)
+[Espacio Disco duro](../evidencias/Sesion04_05/capturas-o-salidas/04img5.png)
 
-[Adaptadores de red](./Sesion04/capturas-o-salidas/04img6.png)
+[Adaptador red host](../evidencias/Sesion04_05/capturas-o-salidas/04img6host.png)
 
-[Virtualización anidada](./Sesion04/capturas-o-salidas/04img7.jpeg)
+[Adaptador red nat](../evidencias/Sesion04_05/capturas-o-salidas/04img6nat.png)
 
-[ISO](./Sesion04/capturas-o-salidas/04img8.jpeg)
+[Virtualización anidada](../evidencias/Sesion04_05/capturas-o-salidas/04img7.png)
 
-[Proxmox interfaz de comandos](../evidencias/Sesion04/capturas-o-salidas/04img9.jpeg)
+[ISO](../evidencias/Sesion04_05/capturas-o-salidas/04img8.png)
 
-[Configuración IP](../evidencias/Sesion04/capturas-o-salidas/04img10.jpeg)
+[Proxmox interfaz de comandos](../evidencias/Sesion04_05/capturas-o-salidas/04img9.png)
 
-[Configuración DNS](../evidencias/Sesion04/capturas-o-salidas/04img11.jpeg)
+[Configuración IP](../evidencias/Sesion04_05/capturas-o-salidas/04img10.png)
+
+[Configuración DNS](../evidencias/Sesion04_05/capturas-o-salidas/04img11.png)
 
 [Panel Red](../evidencias/Sesion04/capturas-o-salidas/04img13.jpeg)
 

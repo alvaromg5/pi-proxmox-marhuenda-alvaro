@@ -71,7 +71,7 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 
 - Siguiente paso: Revisar la configuración base del nodo Proxmox, comprobar el almacenamiento, las interfaces de red, los usuarios y permisos, y ajustar el reparto de recursos de las futuras máquinas virtuales.
 
-## Sesion 05 - 17/11/2026 - 24/11/2026
+## Sesion 05 - 17/11/2026 - 24/11/2026 - 01/12/2026
 
 - Objetivo: Comprobaciones y revisiones de la configuración base del nodo Proxmox.
 

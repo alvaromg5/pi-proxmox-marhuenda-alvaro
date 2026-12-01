@@ -14,34 +14,36 @@ Instalación máquina proxmox y configuración.
 ### 2-3. Crea una VM Linux de 64 bits para Proxmox con CPU, RAM y VDI del diseno.
 #### Según: [Requisitos recomendados](./01-inventario-hardware.md#1-puedo-instalar-proxmox-en-este-equipo)
 #### Al crear la máquina se le asigna:
-- SO: Debian 13x 64 bits --> [Sistema operativo](../evidencias/Sesion04_05/capturas-o-salidas/04img2.jpeg)
-- CPU: 1 Procesador, 4 Núcleos --> [Procesadores asignados](../evidencias/Sesion04_05/capturas-o-salidas/04img3.jpeg)
-- RAM: 8 GB de RAM --> [RAM Asignada](../evidencias/Sesion04_05/capturas-o-salidas/04img4.jpeg)
-- VDI: 64 GB --> [Espacio disco asignado](../evidencias/Sesion04_05/capturas-o-salidas/04img5.jpeg)
+- SO: Debian 13x 64 bits --> [Sistema operativo](../evidencias/Sesion04_05/capturas-o-salidas/04img2.png)
+- CPU: 1 Procesador, 4 Núcleos --> [Procesadores asignados](../evidencias/Sesion04_05/capturas-o-salidas/04img3.png)
+- RAM: 8 GB de RAM --> [RAM Asignada](../evidencias/Sesion04_05/capturas-o-salidas/04img4.png)
+- VDI: 64 GB --> [Espacio disco asignado](../evidencias/Sesion04_05/capturas-o-salidas/04img5.png)
 
 ### 4. Configura los adaptadores NAT y solo-anfitrion conforme al diseño local.
 ### Creación adaptadores: Según --> [Diseño de red](./02-diagrama-red.md)
-Se usará **VMnet10** para la interfaz ``vmbr0`` y **VMnet11** para la interfaz ``vmbr1``
-![Adaptadores creados](../evidencias/Sesion04_05/capturas-o-salidas/04img6.png)<br>
-[Adaptadores creados según el diseño de red](../evidencias/Sesion04_05/capturas-o-salidas/04img6.png)<br>
+Se usará **VBnat** para la interfaz ``vmbr0`` y **vboxnet0** para la interfaz ``vmbr1``
+![Adaptadores creados](../evidencias/Sesion04_05/capturas-o-salidas/04img6host.png)<br>
+[Adaptador para red host](../evidencias/Sesion04_05/capturas-o-salidas/04img6host.png)<br><br>
+![Adaptador para red nat](../evidencias/Sesion04_05/capturas-o-salidas/04img6nat.png)<br>
+[Adaptador para red nat](../evidencias/Sesion04_05/capturas-o-salidas/04img6nat.png)<br>
 
-Añadimos dos adaptadores de red a la máquina proxmox, uno con **VMnet10** y otro con **VMnet11**.
+Añadimos dos adaptadores de red a la máquina proxmox, uno con **VBnat** y otro con **vboxnet0**.
 
 ### 5. Con la VM apagada, habilita virtualizacion anidada si esta disponible y necesitas VMs KVM internas; comprueba luego su funcionamiento real.
-### Activar virtualización anidada en VMware
+### Activar virtualización anidada en VirtualBox
 ![Virtualización anidada](../evidencias/Sesion04_05/capturas-o-salidas/04img7.jpeg)<br>
-[Virtualización anidada](../evidencias/Sesion04_05/capturas-o-salidas/04img7.jpeg)
+[Virtualización anidada](../evidencias/Sesion04_05/capturas-o-salidas/04img7.png)
 
 ### 6. Monta la ISO autorizada e instala Proxmox dentro del VDI, no sobre el host.
 Montamos la ISO de **proxmox** ``(proxmox-ve_9.2-1.iso)`` en la máquina virtual.<br>
-[ISO](../evidencias/Sesion04_05/capturas-o-salidas/04img8.jpeg)
+[ISO](../evidencias/Sesion04_05/capturas-o-salidas/04img8.png)
 
-**Proxmox instalado:** [Proxmox](../evidencias/Sesion04_05/capturas-o-salidas/04img9.jpeg)
+**Proxmox instalado:** [Proxmox](../evidencias/Sesion04_05/capturas-o-salidas/04img9.png)
 
 ### 7. Configura IP de gestion, hostname y DNS; abre el panel desde el navegador del mismo equipo anfitrion.
-Configuramos la dirección IP y el puente al adaptador de red ``VMnet10`` que tiene la red "only-host". El DNS correspondiente y el hostname en /etc/hostname y vinculamos el hostname a mi IP local en /etc/hosts.<br>
-[Configuración IP](../evidencias/Sesion04_05/capturas-o-salidas/04img10.jpeg)<br>
-[Configuración DNS](../evidencias/Sesion04_05/capturas-o-salidas/04img11.jpeg)<br>
+Configuramos la dirección IP y el puente al adaptador de red ``vboxnet0`` que tiene la red "only-host". El DNS correspondiente y el hostname en /etc/hostname y vinculamos el hostname a mi IP local en /etc/hosts.<br>
+[Configuración IP](../evidencias/Sesion04_05/capturas-o-salidas/04img10.png)<br>
+[Configuración DNS](../evidencias/Sesion04_05/capturas-o-salidas/04img11.png)<br>
 
 ### Entramos al panel desde el equipo anfitrión
 [Panel general PROXMOX](../evidencias/Sesion04_05/capturas-o-salidas/04img12.jpeg)
@@ -206,17 +208,18 @@ lvs -o lv_name,vg_name,lv_size,data_percent,metadata_percent
 
 ## Evidencias
 
-- [Versión VirtualBox](./Sesion04_05/capturas-o-salidas/04img1.png)
-- [Sistema operativo](./Sesion04_05/capturas-o-salidas/04img2.jpeg)
-- [Procesadores](./Sesion04_05/capturas-o-salidas/04img3.jpeg)
-- [RAM](./Sesion04_05/capturas-o-salidas/04img4.jpeg)
-- [Espacio Disco duro](./Sesion04_05/capturas-o-salidas/04img5.jpeg)
-- [Adaptadores de red](./Sesion04_05/capturas-o-salidas/04img6.png)
-- [Virtualización anidada](./Sesion04_05/capturas-o-salidas/04img7.jpeg)
-- [ISO](./Sesion04_05/capturas-o-salidas/04img8.jpeg)
-- [Proxmox interfaz de comandos](../evidencias/Sesion04_05/capturas-o-salidas/04img9.jpeg)
-- [Configuración IP](../evidencias/Sesion04_05/capturas-o-salidas/04img10.jpeg)
-- [Configuración DNS](../evidencias/Sesion04_05/capturas-o-salidas/04img11.jpeg)
+- [Versión VirtualBox](../evidencias/Sesion04_05/capturas-o-salidas/04img1.png)
+- [Sistema operativo](../evidencias/Sesion04_05/capturas-o-salidas/04img2.png)
+- [Procesadores](../evidencias/Sesion04_05/capturas-o-salidas/04img3.png)
+- [RAM](../evidencias/Sesion04_05/capturas-o-salidas/04img4.png)
+- [Espacio Disco duro](../evidencias/Sesion04_05/capturas-o-salidas/04img5.png)
+- [Adaptador red host](../evidencias/Sesion04_05/capturas-o-salidas/04img6host.png)
+- [Adaptador red nat](../evidencias/Sesion04_05/capturas-o-salidas/04img6nat.png)
+- [Virtualización anidada](../evidencias/Sesion04_05/capturas-o-salidas/04img7.png)
+- [ISO](../evidencias/Sesion04_05/capturas-o-salidas/04img8.png)
+- [Proxmox interfaz de comandos](../evidencias/Sesion04_05/capturas-o-salidas/04img9.png)
+- [Configuración IP](../evidencias/Sesion04_05/capturas-o-salidas/04img10.png)
+- [Configuración DNS](../evidencias/Sesion04_05/capturas-o-salidas/04img11.png)
 - [Panel Red](../evidencias/Sesion04_05/capturas-o-salidas/04img13.jpeg)
 - [Panel almacenamiento](../evidencias/Sesion04_05/capturas-o-salidas/04img14.jpeg)
 - [Mejora1](../evidencias/Sesion04_05/capturas-o-salidas/05img1.png)

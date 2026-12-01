@@ -64,7 +64,7 @@ Responder por separado y justificar con datos y fuentes:
 | **Copia de seguridad** | Hacer un backup externo de los 317 GiB actuales. | El instalador de Proxmox formatea y borra todo el contenido del disco `sda`. |
 | **Sistema de archivos** | Elegir `ext4` o `xfs` (LVM) en el instalador. | **Evitar ZFS**. ZFS consume mucha RAM y rinde muy mal sobre un único disco mecánico. |
 | **Microcódigo de CPU** | Instalar el paquete `intel-microcode` post-instalación. | La BIOS es de 2017 y la CPU reporta vulnerabilidades sin parchear (MDS, SRBDS). |
-| **Verificación KVM y Red** | Comprobar el bridge `vmbr0` y el módulo KVM. | Confirmar que Proxmox levanta la interfaz `enp2s0` a 1Gbps y activa la virtualización por hardware sin fallos. |
+| **Verificación KVM y Red** | Comprobar el bridge `vmbr1` y el módulo KVM. | Confirmar que Proxmox levanta la interfaz `enp2s0` a 1Gbps y activa la virtualización por hardware sin fallos. |
 
 ## 2. Que limitaciones tendre con este hardware?
 
